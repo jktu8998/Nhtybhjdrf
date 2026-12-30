@@ -16,7 +16,7 @@ public class GridBoard : Control
     public static readonly StyledProperty<GridPosition> PositionProperty =
         AvaloniaProperty.Register<GridBoard, GridPosition>(nameof(Position));
 
-    private static readonly IBrush BoatBrush = new SolidColorBrush(Color.Parse("#4FC3F7"));
+    private static readonly IBrush BoatBrush = new SolidColorBrush(Color.Parse("#FFFFFF"));
     private static readonly Pen LinePen = new(new SolidColorBrush(Color.Parse("#3A3A3A")), 1);
 
     static GridBoard()
@@ -57,10 +57,34 @@ public class GridBoard : Control
             context.DrawLine(LinePen, new Point(ox, y), new Point(ox + side, y));
         }
 
-        var center = new Point(
-            ox + (Position.Col + 0.5) * cell,
-            oy + (Position.Row + 0.5) * cell);
+        double cx = ox + (Position.Col + 0.5) * cell;
+        double cy = oy + (Position.Row + 0.5) * cell;
+        DrawBoat(context, cx, cy, cell);
+    }
 
-        context.DrawEllipse(BoatBrush, null, center, cell * 0.28, cell * 0.28);
+    // Силуэт кораблика: трапеция-корпус + треугольный парус.
+    // Все координаты — доли клетки, поэтому масштаб меняется вместе с сеткой.
+    private static void DrawBoat(DrawingContext context, double cx, double cy, double s)
+    {
+        var hull = new StreamGeometry();
+        using (var g = hull.Open())
+        {
+            g.BeginFigure(new Point(cx - 0.32 * s, cy + 0.08 * s), true);
+            g.LineTo(new Point(cx + 0.32 * s, cy + 0.08 * s));
+            g.LineTo(new Point(cx + 0.18 * s, cy + 0.30 * s));
+            g.LineTo(new Point(cx - 0.18 * s, cy + 0.30 * s));
+            g.EndFigure(true);
+        }
+        context.DrawGeometry(BoatBrush, null, hull);
+
+        var sail = new StreamGeometry();
+        using (var g = sail.Open())
+        {
+            g.BeginFigure(new Point(cx, cy - 0.34 * s), true);
+            g.LineTo(new Point(cx, cy + 0.02 * s));
+            g.LineTo(new Point(cx + 0.26 * s, cy + 0.02 * s));
+            g.EndFigure(true);
+        }
+        context.DrawGeometry(BoatBrush, null, sail);
     }
 }

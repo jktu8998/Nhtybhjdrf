@@ -1,5 +1,54 @@
+# Результаты сборки
 bin/
 obj/
-/packages/
+out/
+publish/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# Rider / ReSharper
+.idea/
+*.sln.iml
 riderModule.iml
 /_ReSharper.Caches/
+*.DotSettings.user
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# Результаты тестов и покрытия
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+
+# Временные и служебные файлы
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Локальный SDK, если ставился через dotnet-install в папку проекта
+.dotnet/
