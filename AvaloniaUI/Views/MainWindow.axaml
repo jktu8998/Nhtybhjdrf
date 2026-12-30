@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaUI.ViewModels"
+        xmlns:controls="using:AvaloniaUI.Controls"
+        x:Class="AvaloniaUI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Кораблик 2D — песочница"
+        Width="520" Height="640"
+        Background="#121212"
+        KeyDown="OnKeyDown">
+
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="24">
+            <TextBlock Foreground="#B0B0B0" Text="{Binding Moves, StringFormat='Ходы: {0}'}"/>
+            <TextBlock Foreground="#B0B0B0" Text="{Binding Errors, StringFormat='Ошибки: {0}'}"/>
+        </StackPanel>
+
+        <TextBlock DockPanel.Dock="Bottom"
+                   HorizontalAlignment="Center"
+                   FontSize="48" Height="64"
+                   Text="{Binding LastArrow}"
+                   Foreground="{Binding ArrowBrush}"/>
+
+        <controls:GridBoard Margin="0,16"
+                            GridSize="{Binding GridSize}"
+                            Position="{Binding Position}"/>
+    </DockPanel>
+</Window>
