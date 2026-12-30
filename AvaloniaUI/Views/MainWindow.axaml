@@ -19,15 +19,32 @@
                           Content="{Binding FieldButtonText}"/>
         </StackPanel>
 
+        <!-- Малая стрелка внизу — только когда поле показано -->
         <TextBlock DockPanel.Dock="Bottom"
+                   IsVisible="{Binding IsFieldVisible}"
                    HorizontalAlignment="Center"
                    FontSize="48" Height="64"
                    Text="{Binding LastArrow}"
                    Foreground="{Binding ArrowBrush}"/>
 
-        <controls:GridBoard Margin="0,16"
-                            IsVisible="{Binding IsFieldVisible}"
-                            GridSize="{Binding GridSize}"
-                            Position="{Binding Position}"/>
+        <Panel>
+            <controls:GridBoard Margin="0,16"
+                                IsVisible="{Binding IsFieldVisible}"
+                                GridSize="{Binding GridSize}"
+                                Position="{Binding Position}"/>
+
+            <!-- Поле скрыто: крупная стрелка в центре.
+                 Сетка 3x3 из звёздочек: центральная ячейка = ровно треть области,
+                 Viewbox масштабирует стрелку под неё без привязки к пикселям. -->
+            <Grid IsVisible="{Binding IsFieldHidden}"
+                  ColumnDefinitions="*,*,*"
+                  RowDefinitions="*,*,*">
+                <Viewbox Grid.Row="1" Grid.Column="1" Stretch="Uniform">
+                    <TextBlock Text="{Binding LastArrow}"
+                               Foreground="{Binding ArrowBrush}"
+                               FontSize="100"/>
+                </Viewbox>
+            </Grid>
+        </Panel>
     </DockPanel>
 </Window>

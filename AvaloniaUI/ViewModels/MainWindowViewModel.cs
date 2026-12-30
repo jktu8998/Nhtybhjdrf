@@ -22,7 +22,10 @@ public partial class MainWindowViewModel : ObservableObject
     // визуальный аналог будущего звука ошибки.
     public IBrush ArrowBrush => LastMoveRejected ? Brushes.IndianRed : Brushes.White;
 
-    public string FieldButtonText => IsFieldVisible ? " Вкл" : " Выкл";
+    public string FieldButtonText => IsFieldVisible ? " вкл" : " выкл";
+
+    // Инверсия для XAML: крупная стрелка видна только когда поле скрыто.
+    public bool IsFieldHidden => !IsFieldVisible;
 
     public MainWindowViewModel()
     {
@@ -35,8 +38,11 @@ public partial class MainWindowViewModel : ObservableObject
     partial void OnLastMoveRejectedChanged(bool value) =>
         OnPropertyChanged(nameof(ArrowBrush));
 
-    partial void OnIsFieldVisibleChanged(bool value) =>
+    partial void OnIsFieldVisibleChanged(bool value)
+    {
         OnPropertyChanged(nameof(FieldButtonText));
+        OnPropertyChanged(nameof(IsFieldHidden));
+    }
 
     // Единственная точка входа для движения: позже её же будет вызывать
     // GameSession по тику метронома (пассив) или по вводу пользователя (актив).
