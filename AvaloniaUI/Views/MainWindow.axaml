@@ -13,6 +13,10 @@
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="24">
             <TextBlock Foreground="#B0B0B0" Text="{Binding Moves, StringFormat='Ходы: {0}'}"/>
             <TextBlock Foreground="#B0B0B0" Text="{Binding Errors, StringFormat='Ошибки: {0}'}"/>
+            <!-- Focusable=False: кнопка не забирает фокус, стрелки всегда летят в окно -->
+            <ToggleButton IsChecked="{Binding IsFieldVisible}"
+                          Focusable="False"
+                          Content="{Binding FieldButtonText}"/>
         </StackPanel>
 
         <TextBlock DockPanel.Dock="Bottom"
@@ -22,6 +26,7 @@
                    Foreground="{Binding ArrowBrush}"/>
 
         <controls:GridBoard Margin="0,16"
+                            IsVisible="{Binding IsFieldVisible}"
                             GridSize="{Binding GridSize}"
                             Position="{Binding Position}"/>
     </DockPanel>

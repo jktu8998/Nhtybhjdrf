@@ -16,10 +16,13 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty] private int _moves;
     [ObservableProperty] private int _errors;
     [ObservableProperty] private bool _lastMoveRejected;
+    [ObservableProperty] private bool _isFieldVisible = true;
 
     // Отклонённый ход (выход за границу) подсвечиваем красным —
     // визуальный аналог будущего звука ошибки.
     public IBrush ArrowBrush => LastMoveRejected ? Brushes.IndianRed : Brushes.White;
+
+    public string FieldButtonText => IsFieldVisible ? " Вкл" : " Выкл";
 
     public MainWindowViewModel()
     {
@@ -32,8 +35,11 @@ public partial class MainWindowViewModel : ObservableObject
     partial void OnLastMoveRejectedChanged(bool value) =>
         OnPropertyChanged(nameof(ArrowBrush));
 
+    partial void OnIsFieldVisibleChanged(bool value) =>
+        OnPropertyChanged(nameof(FieldButtonText));
+
     // Единственная точка входа для движения: позже её же будет вызывать
-    // GameSession по тику метронома  или по вводу пользователя.
+    // GameSession по тику метронома (пассив) или по вводу пользователя (актив).
     public void Move(Direction direction)
     {
         bool accepted = _state.TryApplyMove(direction);
